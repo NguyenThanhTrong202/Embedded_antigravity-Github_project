@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embedded Device Monitor</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Top Header: Title and Control Buttons -->
+    <header class="dashboard-header">
+      <div class="header-title">
+        <h1>Embedded Device Monitor</h1>
+        <p class="subtitle">Target: <span class="mono">STM32-Sim-Node-01</span></p>
+      </div>
+
+      <div class="controls">
+        <button id="btn-start" class="btn btn-start" type="button">Start</button>
+        <button id="btn-stop" class="btn btn-stop" type="button" disabled>Stop</button>
+        <button id="btn-reset" class="btn btn-reset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- Warning Banner (shown only when temperature exceeds threshold) -->
+      <div id="warning-banner" class="warning-banner hidden" role="alert">
+        <strong>WARNING:</strong>
+        <span id="warning-message">Temperature exceeded threshold!</span>
+      </div>
+
+      <!-- Top Row: 4 Telemetry & Status Cards -->
+      <section class="cards-grid" aria-label="Device Telemetry">
+        <!-- Device Status Card -->
+        <article class="card">
+          <h2 class="card-label">Device Status</h2>
+          <div class="card-value status-row">
+            <span id="status-dot" class="status-dot offline"></span>
+            <span id="device-status" class="status-text">Offline</span>
+          </div>
+          <p class="card-note">Connection state</p>
+        </article>
+
+        <!-- Temperature Card -->
+        <article class="card" id="temp-card">
+          <h2 class="card-label">Temperature</h2>
+          <p class="card-value mono">
+            <span id="temp-value">--</span> <span class="unit">°C</span>
+          </p>
+          <div class="threshold-control">
+            <label for="temp-threshold">Threshold (°C):</label>
+            <input
+              id="temp-threshold"
+              class="threshold-input mono"
+              type="number"
+              value="75"
+              min="30"
+              max="100"
+              step="1"
+            />
+          </div>
+        </article>
+
+        <!-- Voltage Card -->
+        <article class="card">
+          <h2 class="card-label">Voltage</h2>
+          <p class="card-value mono">
+            <span id="voltage-value">--</span> <span class="unit">V</span>
+          </p>
+          <p class="card-note">Nominal: 3.30 V</p>
+        </article>
+
+        <!-- CPU Usage Card -->
+        <article class="card">
+          <h2 class="card-label">CPU Usage</h2>
+          <p class="card-value mono">
+            <span id="cpu-value">--</span> <span class="unit">%</span>
+          </p>
+          <p class="card-note">Core load</p>
+        </article>
+      </section>
+
+      <!-- Bottom Section: Temperature Chart & System Logs -->
+      <section class="panels-grid">
+        <!-- Chart Section -->
+        <section class="panel chart-panel" aria-label="Temperature Chart">
+          <div class="panel-header">
+            <h2>Temperature History</h2>
+            <span class="panel-badge mono">Live (°C)</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="temp-chart"></canvas>
+          </div>
+        </section>
+
+        <!-- System Logs Section -->
+        <section class="panel logs-panel" aria-label="System Event Logs">
+          <div class="panel-header">
+            <h2>System Event Logs</h2>
+            <span class="panel-badge mono">Console</span>
+          </div>
+          <ul id="event-logs" class="log-list mono">
+            <li class="log-entry info">
+              <span class="log-time">[--:--:--]</span>
+              <span>Dashboard ready. Press Start to begin monitoring.</span>
+            </li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts: simulator.js and logger.js must load before app.js -->
+  <script src="js/simulator.js"></script>
+  <script src="js/logger.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
